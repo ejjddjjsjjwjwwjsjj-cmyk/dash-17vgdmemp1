@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="tr-built" content="2027-01-03T03:02:37+09:00">
+<meta name="tr-data" content="2027-01-03T03:02:37+09:00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="트렌드">
+<meta name="application-name" content="트렌드">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer"><script>document.addEventListener('error',function(e){if(e.target.tagName==='IMG')e.target.remove()},true);
+document.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG'&&t.naturalWidth===120&&/ytimg/.test(t.src))t.remove()},true);</script>
+<title>트렌드레이더 · 점검</title>
+<style>
+:root { color-scheme:dark; --bg:#0f0f0f; --card:#1b1b1d; --card2:#26262a; --line:#ffffff1a; --text:#f1f1f1; --muted:#a3a3aa; --accent:#6cb8ff; --radius:14px;
+        --up:#2ea86a; --up-t:#5fd39a; --down:#9887ef; --down-t:#b9acff; --size:#338ced; --low:#e76624; --low-t:#ff9d6b; --warn:#f5c400; --fail:#ff5c5c; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--text); line-height:1.45; font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; -webkit-text-size-adjust:100%; word-break:keep-all; overflow-wrap:anywhere; }
+a { color:var(--accent); text-decoration:none; } button { font:inherit; color:inherit; } small { color:var(--muted); font-weight:400; }
+.up { color:var(--up-t); font-weight:700; white-space:nowrap; } .down { color:var(--down-t); font-weight:700; white-space:nowrap; } .flat, .muted { color:var(--muted); }
+.wrap { max-width:1240px; margin:0 auto; padding:14px 14px calc(84px + env(safe-area-inset-bottom)); }
+.side, .bot a, .subs a { -webkit-tap-highlight-color:transparent; }
+.side { display:none; }
+.bot { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:repeat(4,1fr); background:#161618; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+.bot a { display:flex; flex-direction:column; align-items:center; gap:1px; padding:8px 0 7px; font-size:.74rem; color:var(--muted); } .bot i { font-style:normal; font-size:1.25rem; line-height:1.3; filter:grayscale(1); opacity:.75; }
+.bot a[aria-current] { color:var(--text); font-weight:700; box-shadow:inset 0 2px var(--text); } .bot a[aria-current] i { filter:none; opacity:1; }
+.subs { position:sticky; top:0; z-index:30; display:flex; gap:6px; overflow-x:auto; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); scrollbar-width:none; } .subs::-webkit-scrollbar { display:none; }
+.subs a { flex:0 0 auto; padding:8px 13px; border-radius:99px; background:var(--card); color:var(--muted); font-size:.88rem; white-space:nowrap; } .subs a[aria-current] { background:var(--text); color:#111; font-weight:700; }
+html.has-pwa-bar .subs { top:34px; }
+@media (min-width:900px) {
+  .bot, .subs { display:none; }
+  .side { position:fixed; left:0; top:0; bottom:0; width:200px; z-index:30; display:flex; flex-direction:column; gap:2px; overflow-y:auto; padding:18px 12px 24px; background:#141416; border-right:1px solid var(--line); }
+  html.has-pwa-bar .side { top:34px; }
+  .side a { display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:9px; color:#d0d0d6; font-size:.92rem; } .side a:hover { background:var(--card2); } .side a[aria-current] { background:var(--text); color:#111; font-weight:700; }
+  .side i { font-style:normal; width:1.4em; text-align:center; } .side .brand { font-size:1.15rem; font-weight:800; color:var(--text); margin-bottom:8px; } .side .brand:hover { background:none; }
+  .side .sg { font-size:.76rem; font-weight:600; color:var(--muted); padding:14px 10px 4px; }
+  .side a.sg[aria-current] { padding:7px 10px; margin-top:8px; }
+  body { padding-left:200px; } .wrap { padding:22px 26px 60px; }
+}
+.pic { position:relative; display:flex; align-items:center; justify-content:center; flex:0 0 auto; width:48px; height:48px; border-radius:11px; background:var(--card2); overflow:hidden; font-size:1.55rem; line-height:1; }
+.pic > i { font-style:normal; } .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--card2); }
+.pic.wide { width:100%; height:auto; aspect-ratio:16/9; border-radius:10px; font-size:2rem; } .th { position:relative; display:block; } .th::after { content:"▶"; position:absolute; right:7px; bottom:7px; width:26px; height:26px; border-radius:50%; background:#000000b8; color:#fff; font-size:.7rem; line-height:26px; text-align:center; padding-left:2px; }
+.mb { display:block; height:8px; border-radius:4px; background:#ffffff12; overflow:hidden; } .mb i { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--size); } .mb.low i { background:var(--low); } .mb.gain i { background:var(--up); }
+.lg { display:flex; flex-wrap:wrap; gap:6px 14px; margin:14px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); } .lg i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
+.inf { display:inline-block; vertical-align:middle; font-size:.84rem; font-weight:400; } .inf summary { list-style:none; cursor:pointer; color:var(--muted); font-size:1.1rem; line-height:1; padding:8px; } .inf summary::-webkit-details-marker { display:none; }
+.inf[open] { display:block; } .inf[open] > div { background:var(--card2); border-radius:10px; padding:10px 12px; color:#d0d0d6; line-height:1.55; }
+
+.when { color:var(--muted); font-size:.76rem; }
+.sects { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; } .sects a { padding:8px 13px; border-radius:99px; background:var(--card); color:var(--muted); font-size:.86rem; } .sects a[aria-current] { background:var(--text); color:#111; font-weight:700; }
+h1 { font-size:1.45rem; margin:4px 0; letter-spacing:-.02em; } h1 small { font-size:.85rem; margin-left:4px; } h2 { font-size:1.08rem; margin:0 0 10px; } h2 i { font-style:normal; font-size:.76rem; color:var(--muted); font-weight:500; margin-left:6px; } h3 { font-size:.95rem; margin:18px 0 8px; } h3 small { margin-left:6px; }
+.card { background:var(--card); border-radius:14px; padding:16px; margin:0 0 12px; } .top { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:.85rem; color:var(--muted); }
+.more-b { display:block; width:100%; margin-top:10px; padding:10px; border:1px solid var(--line); border-radius:10px; background:none; color:var(--muted); cursor:pointer; }
+
+.sum { font-size:1.05rem; font-weight:700; } .sum.bad { color:var(--fail); }
+ul.iss { margin:8px 0 0; padding:0; list-style:none; } ul.iss li { padding:6px 10px; border-radius:8px; margin:4px 0; font-size:.9rem; }
+li.bad { background:#ff5c5c1f; color:#ffb0b0; } li.warn { background:#f5c4001f; color:#ffe27a; }
+.grid48 { display:grid; grid-template-columns:repeat(24,1fr); gap:3px; }
+.cell { border-radius:5px; padding:4px 0 3px; text-align:center; font-size:.66rem; line-height:1.25; min-width:0; overflow:hidden; }
+.cell b { display:block; font-size:.72rem; } .cell span { opacity:.85; }
+.s-ok { background:#ffffff1f; color:var(--text); } .s-part { background:#f5c40040; color:#ffe27a; }
+.s-fail, .s-miss { background:#ff5c5c; color:#fff; font-weight:700; } .s-skip { background:#ffffff0d; color:var(--muted); }
+.s-run { background:#338ced44; color:#cfe4fb; } .s-wait, .s-none { background:transparent; color:#ffffff40; border:1px dashed #ffffff26; }
+.daylab { font-size:.75rem; color:var(--muted); margin:8px 0 3px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:.75rem; color:var(--muted); margin-top:10px; }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:4px; }
+table { width:100%; border-collapse:collapse; font-size:.86rem; }
+th { text-align:left; color:var(--muted); font-weight:500; font-size:.76rem; padding:6px; border-bottom:1px solid var(--line); }
+td { padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pill { display:inline-block; font-size:.72rem; font-weight:700; padding:1px 8px; border-radius:99px; }
+.p-ok { background:#ffffff17; color:#d0d0d6; } .p-fail, .p-bad { background:#ff5c5c26; color:var(--fail); }
+.p-late, .p-warn { background:#f5c40026; color:var(--warn); } .p-none { background:#ffffff14; color:var(--muted); }
+.bad-n { color:var(--fail); font-weight:700; }
+.meter { margin:14px 0 4px; } .meter-h { display:flex; justify-content:space-between; gap:8px; font-size:.9rem; }
+.meter-h b { font-variant-numeric:tabular-nums; } .bar { position:relative; height:10px; background:var(--card2); border-radius:99px; margin-top:5px; }
+.bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--size); }
+.bar > i.warn { background:var(--warn); } .bar > i.bad { background:var(--fail); }
+.bar > u { position:absolute; top:-3px; bottom:-3px; width:2px; background:#ffffffa0; }
+.sub { color:var(--muted); font-size:.76rem; margin-top:3px; }
+.exp { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.exp div { background:var(--card2); border-radius:12px; padding:12px; }
+.exp b { display:block; font-size:1.6rem; font-variant-numeric:tabular-nums; } .exp div.warn b { color:var(--warn); } .exp div.bad b { color:var(--fail); }
+.note { color:var(--muted); font-size:.75rem; margin-top:8px; }
+details summary { cursor:pointer; color:var(--accent); font-size:.85rem; margin-top:10px; }
+@media (max-width:640px) {
+  .card { padding:12px; }
+  .grid48 { grid-template-columns:repeat(12,1fr); }
+  .tbl-c th:nth-child(3), .tbl-c td:nth-child(3) { display:none; }
+}
+@media (max-width:420px) { .grid48 { grid-template-columns:repeat(8,1fr); } }
+</style></head>
+<body>
+<style>
+.pwa-bar { position:sticky; top:0; z-index:60; height:34px; line-height:34px; padding:0 12px; text-align:center;
+           font-size:.82rem; font-weight:600; background:#3a2f00; color:#ffd54a; white-space:nowrap; overflow:hidden;
+           text-overflow:ellipsis; font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+.pwa-bar.ok { background:#123d26; color:#7ee2a8; cursor:pointer; }
+.new-b { position:fixed; z-index:120; top:calc(env(safe-area-inset-top) + 10px); left:50%; transform:translateX(-50%); padding:10px 18px; border:0; border-radius:99px;
+         background:#6cb8ff; color:#0b1a29; font:700 .9rem -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; white-space:nowrap; cursor:pointer; box-shadow:0 4px 18px #000a; }
+</style>
+<div class="pwa-bar" id="pwa-bar" role="status" hidden></div>
+<button type="button" class="new-b" id="new-b" hidden>🔄 새 내용이 있어요</button>
+<script>
+(function () {
+  var root = document.documentElement, bar = document.getElementById('pwa-bar');
+  var meta = document.querySelector('meta[name="tr-built"]'), built = meta ? meta.content : '';
+  var dm = document.querySelector('meta[name="tr-data"]'), dataAt = dm ? dm.content : built;
+  var prefix = '';
+  function when(iso) {
+    var t = Date.parse(iso);
+    if (!t) return '알 수 없음';
+    var k = new Date(t + 9 * 3600e3), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var s = (k.getUTCMonth() + 1) + '/' + k.getUTCDate() + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    return s + ' (' + (m < 60 ? m + '분' : m < 1440 ? Math.floor(m / 60) + '시간' : Math.floor(m / 1440) + '일') + ' 전)';
+  }
+  function show(text, ok) {
+    bar.textContent = text; bar.hidden = false; bar.className = 'pwa-bar' + (ok ? ' ok' : '');
+    root.classList.add('has-pwa-bar');
+  }
+  function update() {
+    var saved = root.getAttribute('data-offline');
+    if (!navigator.onLine || saved === 'offline') show('📴 오프라인 – 마지막 갱신 ' + when(dataAt));
+    else if (saved === 'slow') show('🐢 연결이 느려 저장된 화면 – 마지막 갱신 ' + when(dataAt));
+    else { bar.hidden = true; root.classList.remove('has-pwa-bar'); }
+  }
+  bar.addEventListener('click', function () { if (bar.classList.contains('ok')) location.reload(); });
+  window.addEventListener('offline', update);
+  window.addEventListener('online', function () {
+    if (root.getAttribute('data-offline')) show('🔄 다시 연결됨 – 눌러서 새로 고침', true); else update();
+    check(true);
+  });
+  update();
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register(prefix + 'sw.js').catch(function () {});
+  }
+  function ago() {
+    var m = Math.max(0, Math.floor((Date.now() - Date.parse(dataAt)) / 60000));
+    document.querySelectorAll('[data-data-ago]').forEach(function (el) {
+      el.textContent = m < 2 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.floor(m / 60) + '시간 전' : Math.floor(m / 1440) + '일 전'; });
+  }
+  // ── 켜 둔 화면 스스로 바꾸기 (설명은 scripts/pwa_tags.py 맨 위) ──
+  var POLL = 120 * 1000, btn = document.getElementById('new-b'), last = Date.now(), running = 0, newer = '', touched = 0;
+  function get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function busy() {   // 글을 쓰는 중이거나 상세 창이 열려 있음
+    var a = document.activeElement, kd = document.getElementById('kd');
+    if (kd && !kd.hidden) return true;
+    if (a && (a.isContentEditable || a.tagName === 'TEXTAREA' || a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit)$/.test(a.type))) return true;
+    if (a && a.tagName === 'SELECT' && Date.now() - touched < 60000) return true;
+    return !!String(window.getSelection ? getSelection() : '');   // 글을 골라 복사하는 중
+  }
+  function detailKey(el, i, all) {   // 펼친 칸: 제목 글 + 같은 제목 중 몇 번째
+    var t = function (x) { var s = x.querySelector('summary'), c = x.closest('[data-sec],[data-page]'); return (c ? c.dataset.sec || c.dataset.page : '') + '|' + (s ? s.textContent : ''); }, k = t(el), n = 0;
+    for (var j = 0; j < i; j++) if (t(all[j]) === k) n++;
+    return k + '|' + n;
+  }
+  function details() { return [].slice.call(document.querySelectorAll('details')); }
+  function tens() { return [].slice.call(document.querySelectorAll('[data-ten]')); }
+  function isMore(el) { return el && el.classList.contains('more-b'); }
+  function reload() {
+    var all = details(), st = null;
+    try { st = window.trKeep ? window.trKeep() : null; } catch (e) { /* 상태 없이 */ }
+    put('tr-keep', { p: location.pathname, at: Date.now(), y: window.scrollY, s: st,
+      d: all.map(function (el, i) { return el.open ? detailKey(el, i, all) : ''; }).filter(Boolean),
+      t: tens().map(function (el, i) { return el.children.length > 10 && !isMore(el.nextElementSibling) ? i : -1; }).filter(function (i) { return i >= 0; }) });
+    location.reload();
+  }
+  function restore() {
+    var k = kept; if (!k) return;
+    tens().forEach(function (el, i) { if (k.t.indexOf(i) >= 0 && isMore(el.nextElementSibling)) el.nextElementSibling.click(); });
+    var all = details(); all.map(function (el, i) { return detailKey(el, i, all); }).forEach(function (x, i) { if (k.d.indexOf(x) >= 0) all[i].open = true; });
+    window.scrollTo(0, k.y);
+    setTimeout(function () { if (!touched) window.scrollTo(0, k.y); }, 400);   // 그림 때문에 높이가 바뀐 경우
+  }
+  function apply() {
+    if (!newer) return;
+    if (busy()) { btn.hidden = false; return; }
+    if (Date.now() - touched < 5000 || document.hidden || !navigator.onLine || running) return;   // 막 만지는 중이면 조금 뒤 (10초마다 다시 봄)
+    var r = get('tr-reload') || {}, n = r.v === newer ? r.n : 0;
+    if (n >= 3 || (n && Date.now() - r.at < POLL)) { btn.hidden = false; return; }
+    var want = newer; running = Date.now();
+    // 새 화면이 정말 받아지는지 먼저 확인 (받은 것은 서비스 워커가 저장). 아직 예전 화면이면 다음 확인 때 다시
+    request(location.pathname, 'no-cache').then(function (res) { return res.ok ? res.text() : ''; }).then(function (html) {
+      running = 0;
+      var m = /<meta name="tr-built" content="([^"]+)"/.exec(html);
+      if (!m || Date.parse(m[1]) < Date.parse(want)) { newer = ''; return; }
+      if (busy() || !put('tr-reload', { v: want, n: n + 1, at: Date.now() })) { btn.hidden = false; return; }
+      reload();
+    }).catch(function () { running = 0; newer = ''; });
+  }
+  function request(url, cache) {   // 20초 넘게 답이 없으면 그만 (앱이 멈췄다 돌아온 경우)
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 20000);
+    return fetch(url, c ? { cache: cache, signal: c.signal } : { cache: cache }).then(function (r) {
+      return { ok: r.ok, text: function () { return r.text().then(function (x) { clearTimeout(t); return x; }); } }; });
+  }
+  function check(now) {
+    if (document.hidden || !navigator.onLine || !/^http/.test(location.protocol)) return;
+    if (running && Date.now() - running < 30000) return;
+    if (Date.now() - last < (now ? 3000 : POLL)) return;
+    last = running = Date.now();
+    request(prefix + 'version.json?t=' + last, 'no-store').then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) {
+      running = 0;
+      var v = x ? JSON.parse(x).built : '';
+      if (!v) return;
+      if (Date.parse(v) > Date.parse(built)) { newer = v; apply(); }
+      else if (root.getAttribute('data-offline')) { root.removeAttribute('data-offline'); update(); }   // 저장본이 최신이었음
+    }).catch(function () { running = 0; });
+  }
+  btn.addEventListener('click', reload);
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (e) { window.addEventListener(e, function () { touched = Date.now(); }, { passive: true, capture: true }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { ago(); check(true); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { ago(); check(true); } });
+  setInterval(function () { ago(); if (newer) apply(); check(false); }, 10000);
+  var kept = get('tr-keep');
+  try { sessionStorage.removeItem('tr-keep'); } catch (e) { /* 저장 안 됨 */ }
+  if (kept && (kept.p !== location.pathname || Date.now() - kept.at > 120000)) kept = null;
+  window.trKept = kept && kept.s;   // 대시보드가 버튼·거르기를 되돌릴 때 씀
+  document.addEventListener('DOMContentLoaded', function () { ago(); restore(); });
+})();
+</script>
+<nav class="side" aria-label="메뉴"><a class="brand" href="./index.html#/home">트렌드레이더</a><a href="./index.html#/home" data-p="home"><i>🏠</i>홈</a><b class="sg">앱 찾기</b><a href="./index.html#/apps" data-p="apps"><i>📱</i>앱 후보</a><a href="./index.html#/need" data-p="need"><i>🙋</i>원하는 것</a><a href="./index.html#/store" data-p="store"><i>🏆</i>앱스토어</a><b class="sg">콘텐츠 찾기</b><a href="./index.html#/hot" data-p="hot"><i>🔥</i>핫 키워드</a><a href="./index.html#/multi" data-p="multi"><i>🔗</i>여러 곳</a><a href="./index.html#/ranks" data-p="ranks"><i>📊</i>다른 순위</a><a href="./index.html#/trends" data-p="trends"><i>🧩</i>유행</a><a href="./index.html#/videos" data-p="videos"><i>▶️</i>영상</a><a href="./index.html#/hype" data-p="hype"><i>🚀</i>하이프</a><a href="./index.html#/cats" data-p="cats"><i>🗂️</i>분야</a><a class="sg" href="./index.html#/more" data-p="more">더보기</a><a href="./index.html#/github" data-p="github"><i>🐙</i>깃허브 AI</a><a href="weekly/2026-W52.html" data-p="weekly"><i>📅</i>주간 리포트</a><a href="check.html" data-p="check" aria-current="page"><i>🩺</i>점검</a></nav><nav class="bot" aria-label="메뉴"><a href="./index.html#/home" data-g="home"><i>🏠</i>홈</a><a href="./index.html#/apps" data-g="app"><i>🛠️</i>앱 찾기</a><a href="./index.html#/hot" data-g="con"><i>🎬</i>콘텐츠 찾기</a><a href="./index.html#/more" data-g="more" aria-current=true><i>☰</i>더보기</a></nav><nav class="subs" data-g="app" aria-label="앱 찾기" hidden><a href="./index.html#/apps" data-p="apps">앱 후보</a><a href="./index.html#/need" data-p="need">원하는 것</a><a href="./index.html#/store" data-p="store">앱스토어</a></nav><nav class="subs" data-g="con" aria-label="콘텐츠 찾기" hidden><a href="./index.html#/hot" data-p="hot">핫 키워드</a><a href="./index.html#/multi" data-p="multi">여러 곳</a><a href="./index.html#/ranks" data-p="ranks">다른 순위</a><a href="./index.html#/trends" data-p="trends">유행</a><a href="./index.html#/videos" data-p="videos">영상</a><a href="./index.html#/hype" data-p="hype">하이프</a><a href="./index.html#/cats" data-p="cats">분야</a></nav><nav class="subs" data-g="more" aria-label="더보기"><a href="./index.html#/github" data-p="github">깃허브 AI</a><a href="weekly/2026-W52.html" data-p="weekly">주간 리포트</a><a href="check.html" data-p="check" aria-current="page">점검</a></nav>
+<main class="wrap">
+<h1>점검 <details class="inf"><summary aria-label="설명">ⓘ</summary><div>만든 시각 1/3 03:02 · 이 페이지에는 키·토큰 값·개인 정보를 넣지 않습니다 (이름·숫자·시각만).<p class="lg"><span><i style="background:var(--up)"></i>▲ 늘어남</span><span><i style="background:var(--down)"></i>▼ 줄어듦</span><span><i style="background:var(--size)"></i>크기(양)</span><span><i style="background:var(--low)"></i>1~3점·불만</span><span><i style="background:var(--warn)"></i>주의</span><span><i style="background:var(--fail)"></i>실패</span></p></div></details></h1>
+<span class="when">마지막 갱신 01/03 03:02 · <span data-data-ago></span></span>
+<nav class="sects" aria-label="이 페이지의 칸"><a href="#now">지금</a><a href="#runs">실행</a><a href="#collectors">수집기</a><a href="#api">API</a><a href="#actions">Actions</a><a href="#db">DB·백업</a><a href="#expiry">만료일</a></nav>
+<section class="card" data-sec="now"><div class="sum bad">⚠️ 점검 필요 1개</div><ul class="iss"><li class="bad">🔴 영상 J_D6truZMR4: 올린 지 24시간이 안 됐는데 증가 96,669 가 전체 조회수 98,905 와 다름</li></ul><ul class="iss"><li class="bad" id="stale" hidden></li></ul></section>
+<section class="card" data-sec="runs"><h2>최근 48시간 <i>성공 45 · 일부 실패 0 · 실패 0 · 빠짐 0</i></h2><div class="daylab">1/1 (금)</div><div class="grid48"><div class="cell s-ok" title="1/1 04시 · 성공 | 1/1 04:00 정각 호출 성공 1분 51초 | 1/1 04:56 예비 예약 성공 45초"><b>04</b><span>1:51</span></div><div class="cell s-skip" title="1/1 05시 · 건너뜀 | 1/1 05:00 정각 호출 건너뜀 9초"><b>05</b><span>0:09</span></div><div class="cell s-ok" title="1/1 06시 · 성공 | 1/1 06:00 정각 호출 성공 1분 27초"><b>06</b><span>1:27</span></div><div class="cell s-ok" title="1/1 07시 · 성공 | 1/1 07:00 정각 호출 성공 1분 46초"><b>07</b><span>1:46</span></div><div class="cell s-ok" title="1/1 08시 · 성공 | 1/1 08:00 정각 호출 성공 50초"><b>08</b><span>0:50</span></div><div class="cell s-ok" title="1/1 09시 · 성공 | 1/1 09:00 정각 호출 성공 8분 8초"><b>09</b><span>8:08</span></div><div class="cell s-ok" title="1/1 10시 · 성공 | 1/1 10:00 정각 호출 성공 40초"><b>10</b><span>0:40</span></div><div class="cell s-ok" title="1/1 11시 · 성공 | 1/1 11:00 정각 호출 성공 48초"><b>11</b><span>0:48</span></div><div class="cell s-ok" title="1/1 12시 · 성공 | 1/1 12:00 정각 호출 성공 1분 40초"><b>12</b><span>1:40</span></div><div class="cell s-ok" title="1/1 13시 · 성공 | 1/1 13:00 정각 호출 성공 44초"><b>13</b><span>0:44</span></div><div class="cell s-ok" title="1/1 14시 · 성공 | 1/1 14:00 정각 호출 성공 48초"><b>14</b><span>0:48</span></div><div class="cell s-ok" title="1/1 15시 · 성공 | 1/1 15:00 정각 호출 성공 1분 44초"><b>15</b><span>1:44</span></div><div class="cell s-ok" title="1/1 16시 · 성공 | 1/1 16:00 정각 호출 성공 40초"><b>16</b><span>0:40</span></div><div class="cell s-ok" title="1/1 17시 · 성공 | 1/1 17:00 정각 호출 성공 36초 | 1/1 17:30 예비 예약 건너뜀 9초"><b>17</b><span>0:36</span></div><div class="cell s-ok" title="1/1 18시 · 성공 | 1/1 18:00 정각 호출 성공 1분 39초"><b>18</b><span>1:39</span></div><div class="cell s-ok" title="1/1 19시 · 성공 | 1/1 19:00 정각 호출 성공 47초"><b>19</b><span>0:47</span></div><div class="cell s-ok" title="1/1 20시 · 성공 | 1/1 20:00 정각 호출 성공 46초"><b>20</b><span>0:46</span></div><div class="cell s-ok" title="1/1 21시 · 성공 | 1/1 21:00 정각 호출 성공 1분 17초"><b>21</b><span>1:17</span></div><div class="cell s-ok" title="1/1 22시 · 성공 | 1/1 22:00 정각 호출 성공 1분 49초"><b>22</b><span>1:49</span></div><div class="cell s-ok" title="1/1 23시 · 성공 | 1/1 23:00 정각 호출 성공 43초"><b>23</b><span>0:43</span></div></div><div class="daylab">1/2 (토)</div><div class="grid48"><div class="cell s-ok" title="1/2 00시 · 성공 | 1/2 00:00 정각 호출 성공 1분 51초"><b>00</b><span>1:51</span></div><div class="cell s-ok" title="1/2 01시 · 성공 | 1/2 01:00 정각 호출 성공 42초"><b>01</b><span>0:42</span></div><div class="cell s-ok" title="1/2 02시 · 성공 | 1/2 02:00 정각 호출 성공 46초"><b>02</b><span>0:46</span></div><div class="cell s-ok" title="1/2 03시 · 성공 | 1/2 03:00 정각 호출 성공 1분 43초"><b>03</b><span>1:43</span></div><div class="cell s-ok" title="1/2 04시 · 성공 | 1/2 04:00 정각 호출 성공 48초 | 1/2 04:57 예비 예약 성공 47초"><b>04</b><span>0:48</span></div><div class="cell s-skip" title="1/2 05시 · 건너뜀 | 1/2 05:00 정각 호출 건너뜀 11초"><b>05</b><span>0:11</span></div><div class="cell s-ok" title="1/2 06시 · 성공 | 1/2 06:00 정각 호출 성공 1분 38초"><b>06</b><span>1:38</span></div><div class="cell s-ok" title="1/2 07시 · 성공 | 1/2 07:00 정각 호출 성공 45초"><b>07</b><span>0:45</span></div><div class="cell s-ok" title="1/2 08시 · 성공 | 1/2 08:00 정각 호출 성공 41초"><b>08</b><span>0:41</span></div><div class="cell s-ok" title="1/2 09시 · 성공 | 1/2 09:00 정각 호출 성공 9분 48초"><b>09</b><span>9:48</span></div><div class="cell s-ok" title="1/2 10시 · 성공 | 1/2 10:00 정각 호출 성공 39초"><b>10</b><span>0:39</span></div><div class="cell s-ok" title="1/2 11시 · 성공 | 1/2 11:00 정각 호출 성공 32초"><b>11</b><span>0:32</span></div><div class="cell s-ok" title="1/2 12시 · 성공 | 1/2 12:00 정각 호출 성공 1분 41초"><b>12</b><span>1:41</span></div><div class="cell s-ok" title="1/2 13시 · 성공 | 1/2 13:00 정각 호출 성공 45초"><b>13</b><span>0:45</span></div><div class="cell s-ok" title="1/2 14시 · 성공 | 1/2 14:00 정각 호출 성공 45초"><b>14</b><span>0:45</span></div><div class="cell s-ok" title="1/2 15시 · 성공 | 1/2 15:00 정각 호출 성공 1분 47초"><b>15</b><span>1:47</span></div><div class="cell s-ok" title="1/2 16시 · 성공 | 1/2 16:00 정각 호출 성공 1분 41초 | 1/2 16:49 예비 예약 성공 47초"><b>16</b><span>1:41</span></div><div class="cell s-skip" title="1/2 17시 · 건너뜀 | 1/2 17:00 정각 호출 건너뜀 8초"><b>17</b><span>0:08</span></div><div class="cell s-ok" title="1/2 18시 · 성공 | 1/2 18:00 정각 호출 성공 1분 42초"><b>18</b><span>1:42</span></div><div class="cell s-ok" title="1/2 19시 · 성공 | 1/2 19:00 정각 호출 성공 38초"><b>19</b><span>0:38</span></div><div class="cell s-ok" title="1/2 20시 · 성공 | 1/2 20:00 정각 호출 성공 51초"><b>20</b><span>0:51</span></div><div class="cell s-ok" title="1/2 21시 · 성공 | 1/2 21:00 정각 호출 성공 1분 30초"><b>21</b><span>1:30</span></div><div class="cell s-ok" title="1/2 22시 · 성공 | 1/2 22:00 정각 호출 성공 1분 36초"><b>22</b><span>1:36</span></div><div class="cell s-ok" title="1/2 23시 · 성공 | 1/2 23:00 정각 호출 성공 1분 47초"><b>23</b><span>1:47</span></div></div><div class="daylab">1/3 (일)</div><div class="grid48"><div class="cell s-ok" title="1/3 00시 · 성공 | 1/3 00:00 정각 호출 성공 1분 34초"><b>00</b><span>1:34</span></div><div class="cell s-ok" title="1/3 01시 · 성공 | 1/3 01:00 정각 호출 성공 1분 29초"><b>01</b><span>1:29</span></div><div class="cell s-ok" title="1/3 02시 · 성공 | 1/3 02:00 정각 호출 성공 2분 50초"><b>02</b><span>2:50</span></div><div class="cell s-ok" title="1/3 03시 · 성공 | 1/3 03:00 정각 호출 성공 1분 47초 수집 끝 · 저장 중"><b>03</b><span>1:47</span></div></div><div class="legend"><span><i class="s-ok"></i>성공 45</span><span><i class="s-part"></i>일부 실패 0</span><span><i class="s-fail"></i>실패 0</span><span><i class="s-run"></i>진행 중 0</span><span><i class="s-skip"></i>건너뜀 3</span><span><i class="s-miss"></i>빠짐 0</span></div><details><summary>실행 하나씩 보기 (52번)</summary><table><tr><th>시작</th><th>실행</th><th>결과</th><th class="n">걸린 시간</th></tr><tr><td>1/3 03:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> 수집 끝 · 저장 중</td><td class="n">1분 47초</td></tr><tr><td>1/3 02:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">2분 50초</td></tr><tr><td>1/3 01:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 29초</td></tr><tr><td>1/3 00:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 34초</td></tr><tr><td>1/2 23:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 47초</td></tr><tr><td>1/2 22:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 36초</td></tr><tr><td>1/2 21:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 30초</td></tr><tr><td>1/2 20:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">51초</td></tr><tr><td>1/2 19:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">38초</td></tr><tr><td>1/2 18:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 42초</td></tr><tr><td>1/2 17:00</td><td>정각 호출</td><td><span class="pill p-none">건너뜀</span> </td><td class="n">8초</td></tr><tr><td>1/2 16:49</td><td>예비 예약</td><td><span class="pill p-ok">성공</span> </td><td class="n">47초</td></tr><tr><td>1/2 16:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 41초</td></tr><tr><td>1/2 15:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 47초</td></tr><tr><td>1/2 14:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">45초</td></tr><tr><td>1/2 13:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">45초</td></tr><tr><td>1/2 12:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 41초</td></tr><tr><td>1/2 11:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">32초</td></tr><tr><td>1/2 10:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">39초</td></tr><tr><td>1/2 09:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">9분 48초</td></tr><tr><td>1/2 08:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">41초</td></tr><tr><td>1/2 07:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">45초</td></tr><tr><td>1/2 06:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 38초</td></tr><tr><td>1/2 05:00</td><td>정각 호출</td><td><span class="pill p-none">건너뜀</span> </td><td class="n">11초</td></tr><tr><td>1/2 04:57</td><td>예비 예약</td><td><span class="pill p-ok">성공</span> </td><td class="n">47초</td></tr><tr><td>1/2 04:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">48초</td></tr><tr><td>1/2 03:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 43초</td></tr><tr><td>1/2 02:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">46초</td></tr><tr><td>1/2 01:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">42초</td></tr><tr><td>1/2 00:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 51초</td></tr><tr><td>1/1 23:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">43초</td></tr><tr><td>1/1 22:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 49초</td></tr><tr><td>1/1 21:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 17초</td></tr><tr><td>1/1 20:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">46초</td></tr><tr><td>1/1 19:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">47초</td></tr><tr><td>1/1 18:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 39초</td></tr><tr><td>1/1 17:30</td><td>예비 예약</td><td><span class="pill p-none">건너뜀</span> </td><td class="n">9초</td></tr><tr><td>1/1 17:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">36초</td></tr><tr><td>1/1 16:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">40초</td></tr><tr><td>1/1 15:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 44초</td></tr><tr><td>1/1 14:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">48초</td></tr><tr><td>1/1 13:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">44초</td></tr><tr><td>1/1 12:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 40초</td></tr><tr><td>1/1 11:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">48초</td></tr><tr><td>1/1 10:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">40초</td></tr><tr><td>1/1 09:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">8분 8초</td></tr><tr><td>1/1 08:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">50초</td></tr><tr><td>1/1 07:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 46초</td></tr><tr><td>1/1 06:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 27초</td></tr><tr><td>1/1 05:00</td><td>정각 호출</td><td><span class="pill p-none">건너뜀</span> </td><td class="n">9초</td></tr><tr><td>1/1 04:56</td><td>예비 예약</td><td><span class="pill p-ok">성공</span> </td><td class="n">45초</td></tr><tr><td>1/1 04:00</td><td>정각 호출</td><td><span class="pill p-ok">성공</span> </td><td class="n">1분 51초</td></tr></table></details><details class="inf"><summary aria-label="설명">ⓘ</summary><div>칸 = 한국 시간 1시간 · 칸 안 숫자 = 걸린 시간(분:초, GitHub Actions job 시간) · 건너뜀 = 40분 안에 이미 수집해서 바로 끝난 실행(정상) · 빠짐 = 그 시간에 실행이 하나도 없음 · 일부 실패 = 실행은 끝났지만 수집기 중 실패가 있음</div></details></section>
+<section class="card" data-sec="collectors"><h2>수집기</h2><table class="tbl-c"><tr><th>수집기</th><th>지금</th><th>마지막 실행</th><th>마지막 성공</th><th class="n">7일 실패</th></tr><tr><td><b>구글 급상승</b><div class="sub">매시간</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:00</td><td>1/3 03:00</td><td class="n">0번</td></tr><tr><td><b>유튜브 인기</b><div class="sub">매시간</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:01</td><td>1/3 03:01</td><td class="n">0번</td></tr><tr><td><b>유튜브 키워드</b><div class="sub">매시간</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:01</td><td>1/3 03:01</td><td class="n">0번</td></tr><tr><td><b>Gemini 분류</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>Gemini 3줄 요약</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>댓글 분석 다시 보내기</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>리뷰 나누기 다시 보내기</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>내 키워드</b><div class="sub">매시간</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:01</td><td>1/3 03:01</td><td class="n">0번</td></tr><tr><td><b>핫 키워드</b><div class="sub">매시간</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:01</td><td>1/3 03:01</td><td class="n">0번</td></tr><tr><td><b>키워드 한 줄 설명</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>깃허브 설명 채우기</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>앱 한 줄 설명</b><div class="sub">3시간마다</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/3 03:02</td><td>1/3 03:02</td><td class="n">0번</td></tr><tr><td><b>앱스토어 순위</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:02</td><td>1/2 09:02</td><td class="n">0번</td></tr><tr><td><b>만들 앱 후보</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:09</td><td>1/2 09:09</td><td class="n">0번</td></tr><tr><td><b>원본 정리·백업</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:10</td><td>1/2 09:10</td><td class="n">0번</td></tr><tr><td><b>유튜브 영상 찾기</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:01</td><td>1/2 09:01</td><td class="n">0번</td></tr><tr><td><b>유튜브 댓글</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:02</td><td>1/2 09:02</td><td class="n">0번</td></tr><tr><td><b>위키백과 조회수</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-none">– 기록 없음</span></td><td>-</td><td>-</td><td class="n">0번</td></tr><tr><td><b>음악·팟캐스트·책 순위</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-none">– 기록 없음</span></td><td>-</td><td>-</td><td class="n">0번</td></tr><tr><td><b>깃허브 AI 도구</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:03</td><td>1/2 09:03</td><td class="n">0번</td></tr><tr><td><b>주간 리포트</b><div class="sub">하루 한 번 (9시)</div></td><td><span class="pill p-ok">✓ 성공</span></td><td>1/2 09:10</td><td>1/2 09:10</td><td class="n">0번</td></tr></table><details class="inf"><summary aria-label="설명">ⓘ</summary><div>지연 = 매시간 수집기가 2시간, 3시간마다 도는 Gemini 작업이 5시간, 하루 한 번 작업이 26시간 넘게 성공하지 않음 · 기록 없음 = 아직 한 번도 안 돎(주간 리포트는 하루 한 번 작업 맨 끝) · 7일 실패는 이 페이지를 만든 12/19 부터 실행마다 세고, 그 전은 마지막 실패 시각으로 셈</div></details></section>
+<section class="card" data-sec="api"><h2>오늘 API 사용량 <details class="inf"><summary aria-label="설명">ⓘ</summary><div>흰 선 = 우리 상한(무료 한도의 절반). 유튜브·Gemini 는 무료 한도가 태평양 자정(한국 16~17시)에 초기화돼 그 기준, 애플은 우리 하루 상한(한국 날짜) 기준 · ⚠ 노란색 = 상한의 80% 이상, ✕ 빨간색 = 상한 넘음</div></details></h2><div class="meter"><div class="meter-h"><span>유튜브 Data API 유닛</span><span><b>191</b> / 10,000 <span class="sub">(1.9%)</span></span></div><div class="bar"><i class="" style="width:1.9%"></i><u style="left:50.0%" title="우리 상한 절반"></u></div><div class="sub">인기 영상 10번 191 + 영상 찾기 0 + 댓글 작업 0 · 태평양 자정(17시) 기준 · 1/2 17:00부터 · 우리 상한 절반 5,000</div></div><div class="meter"><div class="meter-h"><span>유튜브 검색 (별도 한도)</span><span><b>0</b> / 100 <span class="sub">(0.0%)</span></span></div><div class="bar"><i class="" style="width:0.0%"></i><u style="left:40.0%" title="우리 상한"></u></div><div class="sub">영상 찾기 + 댓글 대상 찾기 · 태평양 자정(17시) 기준 · 1/2 17:00부터 · 우리 상한 40</div></div><div class="meter"><div class="meter-h"><span>Gemini 호출</span><span><b>43</b> / 500 <span class="sub">(8.6%)</span></span></div><div class="bar"><i class="" style="width:8.6%"></i><u style="left:50.0%" title="우리 상한 절반"></u></div><div class="sub">성공 33 · 실패 10 · 무료 등급 · 태평양 자정(17시) 기준 · 1/2 17:00부터 · 우리 상한 절반 250</div></div><div class="sub" style="margin-top:4px">실패율 <span class="">23%</span> (점검 필요: 30% 넘으면) · 종류: 503 서버 혼잡 <b>10</b> · 429 한도 초과 <b>0</b> · 504 시간 초과 <b>0</b> · 그 밖 <b>0</b> · 그중 다시 시도한 요청 5번</div><details><summary>작업별 Gemini 호출·실패 (오늘)</summary><table><tr><th>작업</th><th class="n">호출</th><th class="n">실패</th><th>실패 종류</th></tr><tr><td>분류</td><td class="n">17번</td><td class="n bad-n">4번</td><td>503 서버 혼잡 4</td></tr><tr><td>3줄 요약</td><td class="n">8번</td><td class="n bad-n">3번</td><td>503 서버 혼잡 3</td></tr><tr><td>키워드·영상 한 줄 설명</td><td class="n">4번</td><td class="n bad-n">2번</td><td>503 서버 혼잡 2</td></tr><tr><td>후보 불만 주제</td><td class="n">3번</td><td class="n bad-n">1번</td><td>503 서버 혼잡 1</td></tr><tr><td>묶음 합치기</td><td class="n">6번</td><td class="n">0번</td><td>-</td></tr><tr><td>묶음 확인</td><td class="n">4번</td><td class="n">0번</td><td>-</td></tr><tr><td>후보 좋은 점</td><td class="n">1번</td><td class="n">0번</td><td>-</td></tr></table><div class="note">503 이면 20·40·80초 쉬고 최대 3번 더 보냄(다시 보낸 요청도 호출로 셈) · 그래도 안 되면 그 실행의 남은 Gemini 작업은 건너뛰고 다음 정각에 다시</div></details><div class="meter"><div class="meter-h"><span>애플 리뷰 RSS</span><span><b>0</b> / 140 <span class="sub">(0.0%)</span></span></div><div class="bar"><i class="" style="width:0.0%"></i></div><div class="sub">한국 날짜 기준 · 어제 108 · 하루 한 번(9시) 만들 앱 후보 작업</div></div><div class="meter"><div class="meter-h"><span>GitHub 검색 API 호출</span><span><b>0</b> / 20 <span class="sub">(0.0%)</span></span></div><div class="bar"><i class="" style="width:0.0%"></i></div><div class="sub">한국 날짜 기준 · 어제 17 · 저장소 조회 0/300 · 하루 한 번(9시) 깃허브 AI 도구 작업 · 기본 GITHUB_TOKEN</div></div></section>
+<section class="card" data-sec="actions"><h2>GitHub Actions 사용 시간 <i>무료 2,000분 / 달</i></h2><div class="meter"><div class="meter-h"><span>⚠ 이번 달 예상 / 무료 한도 (1월)</span><span><b>1,633</b> / 2,000분 <span class="sub">(81.7%)</span></span></div><div class="bar"><i class="warn" style="width:81.7%"></i><u style="left:90.0%" title="흰 선 = 간격 늘리는 기준"></u></div><div class="sub">지금까지 83분 · 최근 7일 하루 평균 53분으로 계산 · Gemini 작업 3시간마다 · 흰 선 = 간격 늘리는 기준 1,800분</div></div><div class="meter"><div class="meter-h"><span>지금까지 쓴 시간 (UTC 1월 1일부터)</span><span><b>83</b> / 2,000분 <span class="sub">(4.2%)</span></span></div><div class="bar"><i class="" style="width:4.2%"></i></div><div class="sub">1월 실행 47번(건너뜀 3번, 화면만 올리기 1번 1분)</div></div><details class="inf"><summary aria-label="설명">ⓘ</summary><div>job 마다 걸린 시간을 분 단위로 올려 더한 값 (GitHub 비공개 저장소 계산 방식 · 정확한 값은 GitHub 설정 → Billing) · 건너뛴 실행도 1분씩 셈 · 예상 = 지금까지 + 최근 7일 하루 평균 × 남은 날. 1,800분을 넘을 것 같으면 Gemini 작업 간격부터 6 → 12 → 24시간으로 늘리고, 매시간 수집은 끝까지 지킴 · 실행 목록 갱신 1/3 03:00</div></details></section>
+<section class="card" data-sec="db"><h2>DB 크기 · 백업</h2><div class="meter"><div class="meter-h"><span>DB 크기 (data/trends.db)</span><span><b>48.0</b> / 100.0MB <span class="sub">(48.0%)</span></span></div><div class="bar"><i class="" style="width:48.0%"></i><u style="left:70.0%" title="흰 선 = 경고"></u></div><div class="sub">경고 70MB 까지 22.0MB 남음 · GitHub 한도 100MB 까지 52.0MB 남음 · 흰 선 = 경고 70.0MB</div></div><div class="meter-h" style="margin-top:12px"><span>최근 Release 백업</span><span><b>1/2 09:10</b> <span class="sub">(1일 전)</span></span></div><div class="sub">raw-2026-W53 · 0.5MB · 정리한 줄 21,070줄 · 비공개 저장소 Release (기간 제한 없음)</div><div class="sub">백업 확인: 1/2 09:10 다시 받아 xz·줄 수·내용 확인 통과</div><details class="inf"><summary aria-label="설명">ⓘ</summary><div>원본 정리·백업은 하루 한 번(9시) · 1년 뒤 예상 약 58MB (CLAUDE.md)</div></details></section>
+<section class="card" data-sec="expiry"><h2>만료일</h2><div class="exp"><div class="ok"><span class="sub">cron-job.org 호출 토큰</span><b>D-344</b><span class="sub">2027-12-13 · 새 토큰을 만들어 cron-job.org 헤더만 바꿈</span></div><div class="ok"><span class="sub">PAGES_DEPLOY_TOKEN</span><b>D-347</b><span class="sub">2027-12-16 · 새 토큰을 만들어 Secrets 값만 바꿈 (만료돼도 수집은 계속, 폰 화면만 멈춤)</span></div><div class="ok"><span class="sub">GitHub API 버전 2022-11-28 종료</span><b>D-432</b><span class="sub">2028-03-10 · cron-job.org 의 X-GitHub-Api-Version 헤더를 새 버전으로</span></div></div><div class="note">60일 전부터 노란색, 14일 전부터 빨간색 · 날짜는 config.py 의 EXPIRY_DATES</div></section>
+</main>
+<script>(function(){var ss=[].slice.call(document.querySelectorAll('[data-sec]'));if(!ss.length)return;
+function go(){var h=decodeURIComponent(location.hash.slice(1)),ok=ss.some(function(s){return s.dataset.sec===h});if(!ok)h=ss[0].dataset.sec;
+ss.forEach(function(s){s.hidden=s.dataset.sec!==h});document.querySelectorAll('.sects a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',function(){go();window.scrollTo(0,0)});go();
+document.querySelectorAll('[data-ten]').forEach(function(l){var x=[].slice.call(l.children).slice(10);if(!x.length)return;x.forEach(function(e){e.hidden=true});
+var b=document.createElement('button');b.type='button';b.className='more-b';b.textContent='더 보기 ('+x.length+'개)';b.onclick=function(){x.forEach(function(e){e.hidden=false});b.remove()};l.after(b)})})();</script>
+<script>
+(function () {
+  // 페이지를 연 시각에 이 화면이 2시간 넘게 갱신되지 않았으면(Actions 가 멈춤) 맨 위에 문제로 더한다
+  var m = document.querySelector('meta[name="tr-data"]'), box = document.getElementById('stale');
+  if (!m || !box || !navigator.onLine || document.documentElement.getAttribute('data-offline')) return;
+  var h = (Date.now() - Date.parse(m.content)) / 3600e3;
+  if (h < 2) return;
+  box.hidden = false;
+  box.textContent = '이 화면이 ' + Math.floor(h) + '시간째 갱신되지 않음 — 매시간 자동 실행(GitHub Actions·cron-job.org)을 확인하세요';
+})();
+</script>
+</body></html>
